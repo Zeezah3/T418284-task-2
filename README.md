@@ -77,12 +77,6 @@ python Task2.py
 (ERROR) https://broken-link.com
 
 
-##  Author
-
-Azeezat Oladunni
-Outreachy Applicant
-
-
 ##  Notes
 
 This project demonstrates basic web request handling, CSV parsing, and error handling in Python as part of the Outreachy internship selection process.
