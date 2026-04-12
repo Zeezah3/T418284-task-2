@@ -1,30 +1,90 @@
 # Outreachy Task 2 - URL Status Checker
 
-## Objective
-This script reads a list of URLs from a CSV file and prints their HTTP status codes.
+## 📌 Project Overview
 
-## How it works
-- Reads URLs from `Task 2 - Intern.csv`
-- Sends HTTP requests using the `requests` library
-- Prints results in the format:
+This project is part of the Outreachy application process (T418284: Outreachy 32 - Addressing the lusophone technological wishlist proposals).
+
+The goal is to create a Python script that reads a list of URLs from a CSV file and prints their HTTP status codes in a structured format.
+
+---
+
+##  What the script does
+
+* Reads URLs from a `.csv` file
+* Sends HTTP `HEAD` requests to each URL
+* Prints the status code in the format:
+
+  ```
   (STATUS CODE) URL
+  ```
+* Handles errors gracefully (e.g. network issues, invalid URLs)
 
-## Requirements
-- Python 3
-- requests library
+---
 
-Install requests: pip install request
+##  Technologies Used
 
-## How to run
-python task2.py
+* Python 3
+* csv module
+* requests library
 
-## Example Output
-(200) https://example.com
+---
 
-(404) https://example.com/page
+##  Input Format
 
-(ERROR) https://invalid-url.com
+The script expects a CSV file named:
 
-## Notes
-- Some websites may return errors due to server restrictions or blocking automated requests.
+```
+Task 2 - Intern.csv
+```
+
+Each row contains at least one column with a URL.
+
+Example:
+
+```
+https://www.example.com
+https://www.google.com
+```
+
+---
+
+## How to Run
+
+1. Install dependencies:
+
+```bash
+pip install requests
+```
+
+2. Run the script:
+
+```bash
+python Task2.py
+```
+
+##  Key Improvements Made
+
+* Replaced `GET` with `HEAD` requests for efficiency
+* Added `allow_redirects=True` for accurate status codes
+* Improved CSV parsing and error handling
+* Handled empty or invalid rows safely
+
+
+##  Output Example
+
+(200) https://www.google.com
+(404) https://example.com/invalid
+(ERROR) https://broken-link.com
+
+
+##  Author
+
+Azeezat Oladunni
+Outreachy Applicant
+
+
+##  Notes
+
+This project demonstrates basic web request handling, CSV parsing, and error handling in Python as part of the Outreachy internship selection process.
+
 
